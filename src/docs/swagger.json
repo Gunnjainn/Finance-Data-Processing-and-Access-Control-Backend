@@ -10,7 +10,7 @@
   },
   "servers": [
     {
-      "url": "http://localhost:5000/api",
+      "/api": "http://localhost:5000/api",
       "description": "Local Development Gateway"
     }
   ],
@@ -32,7 +32,9 @@
     "/auth/register": {
       "post": {
         "summary": "Register a new User",
-        "tags": ["Authentication"],
+        "tags": [
+          "Authentication"
+        ],
         "security": [],
         "requestBody": {
           "required": true,
@@ -40,26 +42,50 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["name", "email", "password"],
+                "required": [
+                  "name",
+                  "email",
+                  "password"
+                ],
                 "properties": {
-                  "name": { "type": "string", "example": "Test User" },
-                  "email": { "type": "string", "example": "test@test.com" },
-                  "password": { "type": "string", "example": "securepassword123" },
-                  "role": { "type": "string", "enum": ["viewer", "analyst", "admin"] }
+                  "name": {
+                    "type": "string",
+                    "example": "Test User"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "test@test.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "securepassword123"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "viewer",
+                      "analyst",
+                      "admin"
+                    ]
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "201": { "description": "Successfully Registered" }
+          "201": {
+            "description": "Successfully Registered"
+          }
         }
       }
     },
     "/auth/login": {
       "post": {
         "summary": "Authenticate User",
-        "tags": ["Authentication"],
+        "tags": [
+          "Authentication"
+        ],
         "security": [],
         "requestBody": {
           "required": true,
@@ -67,101 +93,205 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["email", "password"],
+                "required": [
+                  "email",
+                  "password"
+                ],
                 "properties": {
-                  "email": { "type": "string", "example": "test@test.com" },
-                  "password": { "type": "string", "example": "securepassword123" }
+                  "email": {
+                    "type": "string",
+                    "example": "test@test.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "securepassword123"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Successfully Logged In (Token Generated)" }
+          "200": {
+            "description": "Successfully Logged In (Token Generated)"
+          }
         }
       }
     },
     "/records": {
       "post": {
         "summary": "Create Financial Record",
-        "tags": ["Financial Records"],
+        "tags": [
+          "Financial Records"
+        ],
         "requestBody": {
           "required": true,
           "content": {
-             "application/json": {
-               "schema": {
-                 "type": "object",
-                 "required": ["amount", "type", "category"],
-                 "properties": {
-                    "amount": { "type": "number", "example": 250 },
-                    "type": { "type": "string", "enum": ["income", "expense"], "example": "income" },
-                    "category": { "type": "string", "example": "Consulting" },
-                    "notes": { "type": "string", "example": "Initial payment received" }
-                 }
-               }
-             }
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "amount",
+                  "type",
+                  "category"
+                ],
+                "properties": {
+                  "amount": {
+                    "type": "number",
+                    "example": 250
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "income",
+                      "expense"
+                    ],
+                    "example": "income"
+                  },
+                  "category": {
+                    "type": "string",
+                    "example": "Consulting"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "example": "Initial payment received"
+                  }
+                }
+              }
+            }
           }
         },
         "responses": {
-          "201": { "description": "Record Created" }
+          "201": {
+            "description": "Record Created"
+          }
         }
       },
       "get": {
         "summary": "Get Records (Paginated)",
-        "tags": ["Financial Records"],
+        "tags": [
+          "Financial Records"
+        ],
         "parameters": [
-          { "in": "query", "name": "page", "schema": { "type": "integer", "default": 1 } },
-          { "in": "query", "name": "limit", "schema": { "type": "integer", "default": 10 } },
-          { "in": "query", "name": "search", "schema": { "type": "string" }, "description": "Broad regex mapping onto Category/Notes" },
-          { "in": "query", "name": "type", "schema": { "type": "string", "enum": ["income", "expense"] } }
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Broad regex mapping onto Category/Notes"
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "income",
+                "expense"
+              ]
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Successfully fetched wrapped payload" }
+          "200": {
+            "description": "Successfully fetched wrapped payload"
+          }
         }
       }
     },
     "/records/{id}": {
       "put": {
         "summary": "Update Financial Record",
-        "tags": ["Financial Records"],
+        "tags": [
+          "Financial Records"
+        ],
         "parameters": [
-          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" } }
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
           "content": {
-             "application/json": {
-               "schema": {
-                 "type": "object",
-                 "properties": {
-                    "amount": { "type": "number" },
-                    "type": { "type": "string", "enum": ["income", "expense"] }
-                 }
-               }
-             }
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "number"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "income",
+                      "expense"
+                    ]
+                  }
+                }
+              }
+            }
           }
         },
         "responses": {
-          "200": { "description": "Record Updated" }
+          "200": {
+            "description": "Record Updated"
+          }
         }
       },
       "delete": {
         "summary": "Soft Delete Financial Record",
-        "tags": ["Financial Records"],
+        "tags": [
+          "Financial Records"
+        ],
         "parameters": [
-          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" } }
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Record targeted and flagged isDeleted: true" }
+          "200": {
+            "description": "Record targeted and flagged isDeleted: true"
+          }
         }
       }
     },
     "/dashboard/summary": {
       "get": {
         "summary": "Compute Analytics Aggregation Dashboard",
-        "tags": ["Dashboard"],
+        "tags": [
+          "Dashboard"
+        ],
         "responses": {
-          "200": { "description": "Successfully fetched Facet outputs containing Multi-Category aggregations parallelized" }
+          "200": {
+            "description": "Successfully fetched Facet outputs containing Multi-Category aggregations parallelized"
+          }
         }
       }
     }
